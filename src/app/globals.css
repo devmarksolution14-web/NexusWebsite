@@ -1,26 +1,104 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Brand palette, taken from the logo: green #00A050 and red #F02020. Red is not used on hovers. */
+  --color-brandred: #f02020;
+  --color-brandgreen: #00a050;
+  /* Deeper shade of the logo green, used as a section background so white text stays readable. */
+  /* Deeper shade of the logo green, used for green sections, buttons and icons. */
+  --color-forest: #0a3d24;
+  --color-forest-deep: #06291a;
+  /* Hover shade: a lighter, livelier step of the forest green, used on every button and link hover. */
+  --color-leaf: #1a7a4a;
+  /* Page is white. All text and buttons are black. */
+  --color-ink: #ffffff;
+  --color-panel: #f5f5f5;
+  --color-line: #e5e5e5;
+  --color-paper: #000000;
+  --color-muted: #000000;
+  --color-dim: #a3a3a3;
+  /* Light tint of the logo green, for calmer section backgrounds. */
+  --color-mint: #eaf4ed;
+  --color-mint-line: #cfe3d5;
+
+  --font-display: var(--font-urbanist);
+  --font-body: var(--font-urbanist);
+
+  /* One type scale for the whole site. Use these instead of one-off sizes.
+     text-display: hero headline. text-heading: section headings.
+     text-title: card and row titles. text-lead: intro paragraphs.
+     text-body: running text. text-label: small labels and eyebrows. */
+  --text-display: clamp(2.25rem, 1.5rem + 2.6vw, 3.75rem);
+  --text-display--line-height: 1.05;
+  --text-display--letter-spacing: -0.03em;
+  --text-display--font-weight: 500;
+  --text-heading: clamp(1.875rem, 1.4rem + 1.6vw, 2.75rem);
+  --text-heading--line-height: 1.12;
+  --text-heading--letter-spacing: -0.025em;
+  --text-heading--font-weight: 500;
+  --text-title: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+  --text-title--line-height: 1.25;
+  --text-title--letter-spacing: -0.015em;
+  --text-title--font-weight: 600;
+  --text-lead: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  --text-lead--line-height: 1.6;
+  --text-body: 0.9375rem;
+  --text-body--line-height: 1.7;
+  --text-label: 0.8125rem;
+  --text-label--line-height: 1.4;
+  --text-label--letter-spacing: 0.01em;
+  --text-label--font-weight: 500;
+
+  --animate-fade-up: fade-up 0.9s cubic-bezier(0.2, 0, 0, 1) both;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Sideways carousels on phones: still swipeable, without a visible scrollbar. */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Progress bar under the hero slideshow. */
+@keyframes hero-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Lenis (see SmoothScroll.tsx) does the smoothing when it is running. Native smooth
+   scrolling would fight it, so it is only a fallback for when Lenis is off. */
+html:not(.lenis) {
+  scroll-behavior: smooth;
+}
+
+html {
+  scroll-padding-top: 7rem;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-fade-up {
+    animation: none;
+  }
 }
