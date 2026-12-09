@@ -2,8 +2,8 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
+  // Cache Components and partial prefetching are off: the site uses no caching features, and
+  // Cloudflare's Next.js adapter does not fully support Cache Components yet.
   turbopack: {
     rules: {
       "*.css": {

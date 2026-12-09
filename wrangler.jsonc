@@ -1,0 +1,22 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "main": ".open-next/worker.js",
+  // Must match the project name in the Cloudflare dashboard.
+  "name": "nexuswebsite",
+  "compatibility_date": "2025-04-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "services": [
+    {
+      "binding": "WORKER_SELF_REFERENCE",
+      "service": "nexuswebsite"
+    }
+  ],
+  // Resizes and compresses the photos on the fly (next/image). The source photos are large.
+  "images": {
+    "binding": "IMAGES"
+  }
+}
