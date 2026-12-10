@@ -2,6 +2,7 @@ import type { CSSProperties } from "react";
 import Image from "next/image";
 import SectionIntro from "./SectionIntro";
 import SwipeHint from "./SwipeHint";
+import RoleList from "./RoleList";
 import { areas } from "@/lib/content";
 
 // One photo per area, in the same order as `areas` in content.ts.
@@ -64,14 +65,7 @@ export default function Expertise() {
 
                 <div className="mt-8 lg:col-span-4 lg:mt-0">
                   <p className="text-label">Includes</p>
-                  <ul className="mt-4">
-                    {a.roles.map((r) => (
-                      <li key={r} className="flex items-center gap-3 border-b border-mint-line py-3 text-body">
-                        <span aria-hidden className="h-1 w-1 shrink-0 rounded-full bg-paper" />
-                        {r}
-                      </li>
-                    ))}
-                  </ul>
+                  <RoleList roles={a.roles} />
                 </div>
               </div>
             </article>

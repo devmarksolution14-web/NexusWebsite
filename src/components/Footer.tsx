@@ -67,7 +67,8 @@ export default function Footer() {
             </p>
           )}
         </div>
-        <span className="shrink-0 rounded-full bg-white p-1.5">
+        {/* self-start keeps the white disc hugging the logo when the row stacks on phones. */}
+        <span className="shrink-0 self-start rounded-full bg-white p-1.5">
           <Image src={site.logo} alt={`${site.shortName} logo`} width={88} height={88} />
         </span>
       </div>
